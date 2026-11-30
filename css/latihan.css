@@ -206,3 +206,35 @@
 }#latihan .quiz-score-circle strong { font-size: 2.8rem; line-height: 1; }#latihan .quiz-score-circle span { color: #71829c; font-weight: 700; }#latihan .quiz-result-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 420px; margin: 0 auto 25px; }#latihan .quiz-result-stats div { display: grid; gap: 4px; padding: 16px; background: #f3f7fd; border-radius: 14px; }#latihan .quiz-result-stats strong { color: #29466f; font-size: 1.6rem; }#latihan .quiz-result-stats span { color: #71829c; font-size: .8rem; }#latihan .quiz-reflection { max-width: 620px; margin: 0 auto 22px; padding: 20px; text-align: left; background: #f7faff; border: 1px solid #e3ecfb; border-radius: 16px; }#latihan .quiz-reflection h4 { margin: 0 0 6px; color: #29466f; }#latihan .quiz-reflection p { color: #71829c; font-size: .9rem; }#latihan .quiz-reflection-options { display: grid; gap: 10px; margin-top: 14px; }#latihan .quiz-reflection-options label { display: flex; align-items: center; gap: 9px; padding: 10px 12px; background: #fff; border: 1px solid #e0e9f6; border-radius: 10px; color: #405774; cursor: pointer; }#latihan .quiz-reflection-feedback { min-height: 1em; margin-bottom: 0; }@media  (max-width: 640px) {
 #latihan .quiz-hub { padding: 18px 12px 24px; border-radius: 18px; }#latihan .quiz-hub-header { padding: 14px 8px 22px; }#latihan .quiz-progress-panel { padding: 14px 12px; }#latihan .quiz-topic-row { gap: 3px; }#latihan .quiz-topic-dot { width: 23px; height: 23px; font-size: .65rem; }#latihan .quiz-options-grid { grid-template-columns: 1fr; }#latihan .quiz-question-card { padding: 18px 14px; }#latihan .quiz-question-actions { align-items: stretch; flex-direction: column; }#latihan .quiz-question-actions button { width: 100%; margin-left: 0; }#latihan .quiz-points { margin-left: 0; }
 }
+
+/* Pecahan bertingkat pada soal dan pilihan jawaban latihan. */
+#latihan .quiz-fraction {
+    display: inline-grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    vertical-align: middle;
+    min-width: 1.15em;
+    margin: 0 0.12em;
+    line-height: 1.08;
+    white-space: nowrap;
+    font-size: 0.92em;
+    font-weight: 700;
+}
+
+#latihan .quiz-fraction-numerator {
+    display: block;
+    width: 100%;
+    padding: 0 0.12em 0.08em;
+    text-align: center;
+    border-bottom: 1.4px solid currentColor;
+}
+
+#latihan .quiz-fraction-denominator {
+    display: block;
+    padding-top: 0.08em;
+    text-align: center;
+}
+
+#latihan .quiz-option .quiz-fraction {
+    font-size: 0.9em;
+}

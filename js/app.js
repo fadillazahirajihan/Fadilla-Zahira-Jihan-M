@@ -193,7 +193,7 @@ document.addEventListener("DOMContentLoaded", function () {
             target: "#pecahan"
         },
         {
-            keywords: ["desimal", "koma"],
+            keywords: ["konversi bentuk pecahan", "konversi pecahan", "desimal", "koma"],
             target: "#desimal"
         },
         {

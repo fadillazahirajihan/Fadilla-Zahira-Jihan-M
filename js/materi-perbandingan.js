@@ -245,14 +245,63 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Membuat ekspresi matematika
+    // Membuat tampilan pecahan bertingkat (pembilang di atas,
+    // garis pecahan di tengah, dan penyebut di bawah).
+    function createStackedFraction(numerator, denominator) {
+
+        const fraction = createElement("span", "comparison-stacked-fraction");
+        fraction.setAttribute("role", "math");
+        fraction.setAttribute("aria-label", `${numerator} per ${denominator}`);
+
+        fraction.appendChild(
+            createElement("span", "comparison-fraction-numerator", numerator)
+        );
+        fraction.appendChild(
+            createElement("span", "comparison-fraction-line")
+        );
+        fraction.appendChild(
+            createElement("span", "comparison-fraction-denominator", denominator)
+        );
+
+        return fraction;
+
+    }
+
+
+    // Membuat ekspresi matematika dan mengubah pola angka/angka
+    // menjadi pecahan vertikal tanpa mengubah teks operasi lainnya.
     function createMathExpression(text) {
 
-        return createElement(
-            "div",
-            "comparison-math-expression",
-            text
-        );
+        const expression = createElement("div", "comparison-math-expression");
+        // Mendukung pecahan sederhana (1/2) maupun pecahan dengan
+        // pembilang/penyebut berupa operasi dalam tanda kurung,
+        // misalnya (1 × 3) / (2 × 3).
+        const fractionPattern = /(\([^()]*\)|\d+)\s*\/\s*(\([^()]*\)|\d+)/g;
+        let lastIndex = 0;
+        let match;
+
+        while ((match = fractionPattern.exec(text)) !== null) {
+
+            if (match.index > lastIndex) {
+                expression.appendChild(
+                    document.createTextNode(text.slice(lastIndex, match.index))
+                );
+            }
+
+            expression.appendChild(
+                createStackedFraction(match[1], match[2])
+            );
+            lastIndex = fractionPattern.lastIndex;
+
+        }
+
+        if (lastIndex < text.length) {
+            expression.appendChild(
+                document.createTextNode(text.slice(lastIndex))
+            );
+        }
+
+        return expression;
 
     }
 
@@ -691,7 +740,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Langkah 2. Mengubah pecahan kedua menjadi desimal",
             [
                 `${fraction2.numerator} \u00F7 ${fraction2.denominator}`,
-                `â‰ˆ ${result2}`
+                `= ${result2}`
             ],
             "Pembilang dibagi dengan penyebut. Jika hasil desimal tidak berakhir, nilai ditampilkan dengan pembulatan sampai enam angka di belakang koma."
         );

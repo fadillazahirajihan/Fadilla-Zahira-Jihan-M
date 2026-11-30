@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const icon = document.createElement("span");
             icon.className = "notification-item-icon";
             icon.setAttribute("aria-hidden", "true");
-            icon.textContent = icons[item.type] || "ðŸ””";
+            icon.textContent = "✓";
 
             const copy = document.createElement("span");
             copy.className = "notification-item-copy";

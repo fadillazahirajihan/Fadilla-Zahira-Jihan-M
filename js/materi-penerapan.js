@@ -33,7 +33,15 @@ document.addEventListener("DOMContentLoaded", function () {
         if (pizzaAmount) pizzaAmount.value = String(selectedCount);
         if (pizzaAmountValue) pizzaAmountValue.textContent = String(selectedCount);
         if (pizzaFractionResult) {
-            pizzaFractionResult.textContent = `${selectedCount}/${totalSlices}`;
+            pizzaFractionResult.innerHTML = `
+                <span class="pizza-fraction-numerator">${selectedCount}</span>
+                <span class="pizza-fraction-bar" aria-hidden="true"></span>
+                <span class="pizza-fraction-denominator">${totalSlices}</span>
+            `;
+            pizzaFractionResult.setAttribute(
+                "aria-label",
+                `${selectedCount} per ${totalSlices}`
+            );
         }
         if (pizzaExplanation) {
             pizzaExplanation.textContent =

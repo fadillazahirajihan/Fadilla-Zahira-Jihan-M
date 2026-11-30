@@ -3472,3 +3472,126 @@
         transition: none;
     }
 }
+
+
+/* =========================================
+   PECAHAN BERTINGKAT PADA PEMBAHASAN PERBANDINGAN
+   Tambahan terisolasi: tidak mengubah komponen materi lain.
+========================================= */
+.comparison-math-expression {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    text-align: center;
+}
+
+.comparison-stacked-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    min-width: 28px;
+    margin: 0 2px;
+    color: inherit;
+    font-weight: 750;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.comparison-fraction-numerator,
+.comparison-fraction-denominator {
+    display: block;
+    padding: 0 5px;
+}
+
+.comparison-fraction-line {
+    display: block;
+    width: 100%;
+    min-width: 24px;
+    height: 2px;
+    margin: 3px 0;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+@media (max-width: 600px) {
+    .comparison-math-expression {
+        gap: 5px;
+        font-size: 14px;
+    }
+
+    .comparison-stacked-fraction {
+        min-width: 24px;
+        font-size: 0.95em;
+    }
+}
+
+
+/* =========================================================
+   SIMULASI PIZZA — TAMPILAN PECAHAN BERTINGKAT
+   Hanya mengatur nilai pecahan pada simulasi pizza.
+========================================================= */
+#penerapan #pizzaFractionResult.pizza-stacked-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 42px;
+    margin: 5px 0 0;
+    color: #2160db;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+}
+
+#penerapan .pizza-fraction-numerator,
+#penerapan .pizza-fraction-denominator {
+    display: block;
+    min-width: 30px;
+    text-align: center;
+}
+
+#penerapan .pizza-fraction-bar {
+    display: block;
+    width: 100%;
+    min-width: 30px;
+    height: 2px;
+    margin: 3px 0;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+
+/* =========================================================
+   PILIHAN PECAHAN BERTINGKAT — TANTANGAN MATERI PENERAPAN
+   Perubahan terbatas pada empat pilihan soal pecahan pizza.
+========================================================= */
+#penerapan .challenge-options-fractions .challenge-fraction-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 68px;
+    text-align: left;
+}
+
+#penerapan .challenge-options-fractions .challenge-option-label {
+    flex: 0 0 auto;
+}
+
+#penerapan .challenge-options-fractions .comparison-stacked-fraction {
+    min-width: 28px;
+    margin: 0;
+    line-height: 1.1;
+}
+
+#penerapan .challenge-options-fractions .comparison-fraction-line {
+    min-width: 25px;
+    margin: 2px 0;
+}

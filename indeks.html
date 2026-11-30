@@ -52,7 +52,7 @@
             <div class="submenu" id="materiSubmenu" hidden>
                 <a href="#bilangan" class="submenu-item">Bilangan</a>
                 <a href="#pecahan" class="submenu-item">Pecahan</a>
-                <a href="#desimal" class="submenu-item">Desimal</a>
+                <a href="#desimal" class="submenu-item">Konversi Bentuk Pecahan</a>
                 <a href="#perbandingan-pecahan" class="submenu-item">Rasio &amp; Perbandingan</a>
                 <a href="#operasi-pecahan" class="submenu-item">Operasi Bilangan</a>
                 <a href="#penerapan" class="submenu-item">Penerapan</a>
@@ -118,7 +118,6 @@
             <nav class="topbar-nav" aria-label="Navigasi cepat">
                 <a href="#beranda" class="top-link active">Home</a>
                 <a href="#konsep" class="top-link">Peta Konsep</a>
-                <a href="#bilangan" class="top-link">Cari Konsep</a>
             </nav>
 
             <button class="search-button" id="searchToggle"
@@ -305,12 +304,6 @@
                     <span class="materials-heading-icon" aria-hidden="true">▤</span>
                     <h2 id="homeMaterialsTitle">Daftar Materi Pembelajaran</h2>
                 </div>
-                <div class="materials-carousel-controls">
-                    <button type="button" class="materials-arrow is-disabled"
-                            aria-label="Materi sebelumnya" disabled>‹</button>
-                    <button type="button" class="materials-arrow"
-                            aria-label="Materi berikutnya">›</button>
-                </div>
             </div>
 
             <div class="home-materials-grid">
@@ -333,8 +326,8 @@
                 <a href="#desimal" class="home-material-card material-green">
                     <img src="assets/icons/ic-desimal.png" alt="" class="home-material-icon">
                     <span class="material-number">03</span>
-                    <strong>Desimal</strong>
-                    <small>Bentuk desimal, operasi, dan penerapan.</small>
+                    <strong>Konversi Bentuk Pecahan</strong>
+                    <small>Mengubah pecahan, desimal, dan persen ke bentuk yang setara.</small>
                     <span class="material-card-arrow" aria-hidden="true">›</span>
                 </a>
 
@@ -808,14 +801,14 @@
             </div>
         </section>
 
-        <!-- MATERI 03: PECAHAN, DESIMAL, PERSEN -->
+        <!-- MATERI 03: KONVERSI BENTUK PECAHAN -->
         <section id="desimal" class="page-section material-section">
-            <!-- Banner PNG Materi 03: Konversi Pecahan, Desimal, dan Persen -->
-            <div class="conversion-hero-banner-image" aria-label="Materi 03: Pecahan, Desimal, dan Persen">
+            <!-- Banner PNG Materi 03: Konversi Bentuk Pecahan -->
+            <div class="conversion-hero-banner-image" aria-label="Materi 03: Konversi Bentuk Pecahan">
                 <img
                     src="assets/image/bg-materi-konversi.png"
                     class="conversion-hero-banner-img"
-                    alt="Banner Materi 03 tentang hubungan pecahan, desimal, dan persen">
+                    alt="Banner Materi 03 tentang konversi pecahan, desimal, dan persen">
             </div>
 
             <div class="material-grid">
@@ -1311,7 +1304,11 @@
 
                         <div class="simulation-result" aria-live="polite">
                             <span class="result-label">Pecahan pizza yang dimakan</span>
-                            <strong id="pizzaFractionResult">3/8</strong>
+                            <strong id="pizzaFractionResult" class="pizza-stacked-fraction" role="math" aria-label="3 per 8">
+                                <span class="pizza-fraction-numerator">3</span>
+                                <span class="pizza-fraction-bar" aria-hidden="true"></span>
+                                <span class="pizza-fraction-denominator">8</span>
+                            </strong>
                             <p id="pizzaExplanation">3 dari 8 bagian pizza telah dimakan.</p>
                         </div>
                     </div>
@@ -1424,11 +1421,39 @@
                 <div class="challenge-question">
                     <span class="challenge-topic">SOAL 01 · PECAHAN</span>
                     <p>Ani memakan 3 dari 8 potong pizza yang sama besar. Pecahan yang menyatakan bagian pizza yang dimakan Ani adalah ....</p>
-                    <div class="challenge-options" role="group" aria-label="Pilihan jawaban soal pecahan">
-                        <button type="button" class="challenge-option" data-challenge="pizza" data-answer="3/8">A. 3/8</button>
-                        <button type="button" class="challenge-option" data-challenge="pizza" data-answer="3/5">B. 3/5</button>
-                        <button type="button" class="challenge-option" data-challenge="pizza" data-answer="8/3">C. 8/3</button>
-                        <button type="button" class="challenge-option" data-challenge="pizza" data-answer="5/8">D. 5/8</button>
+                    <div class="challenge-options challenge-options-fractions" role="group" aria-label="Pilihan jawaban soal pecahan">
+                        <button type="button" class="challenge-option challenge-fraction-option" data-challenge="pizza" data-answer="3/8">
+                            <span class="challenge-option-label">A.</span>
+                            <span class="comparison-stacked-fraction" aria-label="tiga per delapan">
+                                <span class="comparison-fraction-numerator">3</span>
+                                <span class="comparison-fraction-line"></span>
+                                <span class="comparison-fraction-denominator">8</span>
+                            </span>
+                        </button>
+                        <button type="button" class="challenge-option challenge-fraction-option" data-challenge="pizza" data-answer="3/5">
+                            <span class="challenge-option-label">B.</span>
+                            <span class="comparison-stacked-fraction" aria-label="tiga per lima">
+                                <span class="comparison-fraction-numerator">3</span>
+                                <span class="comparison-fraction-line"></span>
+                                <span class="comparison-fraction-denominator">5</span>
+                            </span>
+                        </button>
+                        <button type="button" class="challenge-option challenge-fraction-option" data-challenge="pizza" data-answer="8/3">
+                            <span class="challenge-option-label">C.</span>
+                            <span class="comparison-stacked-fraction" aria-label="delapan per tiga">
+                                <span class="comparison-fraction-numerator">8</span>
+                                <span class="comparison-fraction-line"></span>
+                                <span class="comparison-fraction-denominator">3</span>
+                            </span>
+                        </button>
+                        <button type="button" class="challenge-option challenge-fraction-option" data-challenge="pizza" data-answer="5/8">
+                            <span class="challenge-option-label">D.</span>
+                            <span class="comparison-stacked-fraction" aria-label="lima per delapan">
+                                <span class="comparison-fraction-numerator">5</span>
+                                <span class="comparison-fraction-line"></span>
+                                <span class="comparison-fraction-denominator">8</span>
+                            </span>
+                        </button>
                     </div>
                     <p class="challenge-feedback" id="pizzaChallengeFeedback" aria-live="polite"></p>
                 </div>
@@ -1515,10 +1540,10 @@
                         </div>
                         <h3>Manakah bilangan berikut yang termasuk bilangan bulat?</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 1/2</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="1 per 2"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">2</span></span></button>
                             <button type="button" class="quiz-option" data-option="B">B. −3</button>
                             <button type="button" class="quiz-option" data-option="C">C. 0,75</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 2/3</button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="2 per 3"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">3</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1536,10 +1561,10 @@
                         </div>
                         <h3>Ani memakan 3 dari 8 potong pizza yang sama besar. Pecahan yang menyatakan bagian pizza yang dimakan Ani adalah ...</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 3/8</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 3/5</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 8/3</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 5/8</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="3 per 8"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">8</span></span></button>
+                            <button type="button" class="quiz-option" data-option="B">B. <span class="quiz-fraction" role="math" aria-label="3 per 5"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">5</span></span></button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="8 per 3"><span class="quiz-fraction-numerator">8</span><span class="quiz-fraction-denominator">3</span></span></button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="5 per 8"><span class="quiz-fraction-numerator">5</span><span class="quiz-fraction-denominator">8</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1555,7 +1580,7 @@
                             <span class="quiz-question-category">Jenis Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Pecahan 7/4 termasuk ke dalam jenis pecahan ...</h3>
+                        <h3>Pecahan <span class="quiz-fraction" role="math" aria-label="7 per 4"><span class="quiz-fraction-numerator">7</span><span class="quiz-fraction-denominator">4</span></span> termasuk ke dalam jenis pecahan ...</h3>
                         <div class="quiz-options-grid">
                             <button type="button" class="quiz-option" data-option="A">A. Pecahan murni</button>
                             <button type="button" class="quiz-option" data-option="B">B. Pecahan tidak murni</button>
@@ -1576,7 +1601,7 @@
                             <span class="quiz-question-category">Pecahan, Desimal, dan Persen</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Bentuk desimal dan persen dari pecahan 3/5 secara berurutan adalah ...</h3>
+                        <h3>Bentuk desimal dan persen dari pecahan <span class="quiz-fraction" role="math" aria-label="3 per 5"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">5</span></span> secara berurutan adalah ...</h3>
                         <div class="quiz-options-grid">
                             <button type="button" class="quiz-option" data-option="A">A. 0,3 dan 30%</button>
                             <button type="button" class="quiz-option" data-option="B">B. 0,5 dan 50%</button>
@@ -1597,7 +1622,7 @@
                             <span class="quiz-question-category">Perbandingan Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Tanda perbandingan yang tepat untuk 5/8 ... 2/3 adalah ...</h3>
+                        <h3>Tanda perbandingan yang tepat untuk <span class="quiz-fraction" role="math" aria-label="5 per 8"><span class="quiz-fraction-numerator">5</span><span class="quiz-fraction-denominator">8</span></span> ... <span class="quiz-fraction" role="math" aria-label="2 per 3"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">3</span></span> adalah ...</h3>
                         <div class="quiz-options-grid">
                             <button type="button" class="quiz-option" data-option="A">A. &lt;</button>
                             <button type="button" class="quiz-option" data-option="B">B. &gt;</button>
@@ -1618,12 +1643,12 @@
                             <span class="quiz-question-category">Penjumlahan Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Hasil dari 1/4 + 2/4 adalah ...</h3>
+                        <h3>Hasil dari <span class="quiz-fraction" role="math" aria-label="1 per 4"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">4</span></span> + <span class="quiz-fraction" role="math" aria-label="2 per 4"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">4</span></span> adalah ...</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 1/4</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 2/4</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 3/4</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 3/8</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="1 per 4"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">4</span></span></button>
+                            <button type="button" class="quiz-option" data-option="B">B. <span class="quiz-fraction" role="math" aria-label="2 per 4"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">4</span></span></button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="3 per 4"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">4</span></span></button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="3 per 8"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">8</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1639,12 +1664,12 @@
                             <span class="quiz-question-category">Pengurangan Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Hasil dari 5/6 − 1/3 adalah ...</h3>
+                        <h3>Hasil dari <span class="quiz-fraction" role="math" aria-label="5 per 6"><span class="quiz-fraction-numerator">5</span><span class="quiz-fraction-denominator">6</span></span> − <span class="quiz-fraction" role="math" aria-label="1 per 3"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">3</span></span> adalah ...</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 1/2</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 2/3</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 4/3</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 1/3</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="1 per 2"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">2</span></span></button>
+                            <button type="button" class="quiz-option" data-option="B">B. <span class="quiz-fraction" role="math" aria-label="2 per 3"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">3</span></span></button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="4 per 3"><span class="quiz-fraction-numerator">4</span><span class="quiz-fraction-denominator">3</span></span></button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="1 per 3"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">3</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1660,12 +1685,12 @@
                             <span class="quiz-question-category">Perkalian Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Hasil dari 2/3 × 3/5 adalah ...</h3>
+                        <h3>Hasil dari <span class="quiz-fraction" role="math" aria-label="2 per 3"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">3</span></span> × <span class="quiz-fraction" role="math" aria-label="3 per 5"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">5</span></span> adalah ...</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 5/8</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 2/5</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 6/8</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 5/6</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="5 per 8"><span class="quiz-fraction-numerator">5</span><span class="quiz-fraction-denominator">8</span></span></button>
+                            <button type="button" class="quiz-option" data-option="B">B. <span class="quiz-fraction" role="math" aria-label="2 per 5"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">5</span></span></button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="6 per 8"><span class="quiz-fraction-numerator">6</span><span class="quiz-fraction-denominator">8</span></span></button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="5 per 6"><span class="quiz-fraction-numerator">5</span><span class="quiz-fraction-denominator">6</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1681,12 +1706,12 @@
                             <span class="quiz-question-category">Pembagian Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Hasil dari 3/4 ÷ 1/2 adalah ...</h3>
+                        <h3>Hasil dari <span class="quiz-fraction" role="math" aria-label="3 per 4"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">4</span></span> ÷ <span class="quiz-fraction" role="math" aria-label="1 per 2"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">2</span></span> adalah ...</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 3/8</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 1/2</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 3/2</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 2/3</button>
+                            <button type="button" class="quiz-option" data-option="A">A. <span class="quiz-fraction" role="math" aria-label="3 per 8"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">8</span></span></button>
+                            <button type="button" class="quiz-option" data-option="B">B. <span class="quiz-fraction" role="math" aria-label="1 per 2"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">2</span></span></button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="3 per 2"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">2</span></span></button>
+                            <button type="button" class="quiz-option" data-option="D">D. <span class="quiz-fraction" role="math" aria-label="2 per 3"><span class="quiz-fraction-numerator">2</span><span class="quiz-fraction-denominator">3</span></span></button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
@@ -1702,12 +1727,12 @@
                             <span class="quiz-question-category">Penerapan Pecahan</span>
                             <span class="quiz-points">10 poin</span>
                         </div>
-                        <h3>Ibu memiliki 2 liter susu. Untuk membuat satu adonan kue, diperlukan 3/4 liter susu. Berapa liter susu yang tersisa?</h3>
+                        <h3>Ibu memiliki 2 liter susu. Untuk membuat satu adonan kue, diperlukan <span class="quiz-fraction" role="math" aria-label="3 per 4"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">4</span></span> liter susu. Berapa liter susu yang tersisa?</h3>
                         <div class="quiz-options-grid">
-                            <button type="button" class="quiz-option" data-option="A">A. 1 1/4 liter</button>
-                            <button type="button" class="quiz-option" data-option="B">B. 1 1/2 liter</button>
-                            <button type="button" class="quiz-option" data-option="C">C. 3/4 liter</button>
-                            <button type="button" class="quiz-option" data-option="D">D. 2 3/4 liter</button>
+                            <button type="button" class="quiz-option" data-option="A">A. 1 <span class="quiz-fraction" role="math" aria-label="1 1 per 4"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">4</span></span> liter</button>
+                            <button type="button" class="quiz-option" data-option="B">B. 1 <span class="quiz-fraction" role="math" aria-label="1 1 per 2"><span class="quiz-fraction-numerator">1</span><span class="quiz-fraction-denominator">2</span></span> liter</button>
+                            <button type="button" class="quiz-option" data-option="C">C. <span class="quiz-fraction" role="math" aria-label="3 per 4"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">4</span></span> liter</button>
+                            <button type="button" class="quiz-option" data-option="D">D. 2 <span class="quiz-fraction" role="math" aria-label="2 3 per 4"><span class="quiz-fraction-numerator">3</span><span class="quiz-fraction-denominator">4</span></span> liter</button>
                         </div>
                         <div class="quiz-feedback" aria-live="polite" hidden></div>
                         <div class="quiz-question-actions">
